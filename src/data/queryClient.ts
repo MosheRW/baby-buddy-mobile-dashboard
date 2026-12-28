@@ -9,7 +9,12 @@ import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 import { AuthError, ForbiddenError } from '../api/client';
 import { useAuthStore } from '../stores/authStore';
 
-function handleError(error: unknown) {
+/**
+ * Exported for the one caller that talks to the data source without a query or
+ * mutation around it (`src/appFunctions/handler.ts`), so a rejected token means
+ * the same thing there.
+ */
+export function signOutIfRejected(error: unknown): void {
   // Only a rejected token ends the session. A 403 (ForbiddenError) means the
   // token is fine but the action isn't permitted — surface it, don't log out.
   if (error instanceof AuthError) {
@@ -18,8 +23,8 @@ function handleError(error: unknown) {
 }
 
 export const queryClient = new QueryClient({
-  queryCache: new QueryCache({ onError: handleError }),
-  mutationCache: new MutationCache({ onError: handleError }),
+  queryCache: new QueryCache({ onError: signOutIfRejected }),
+  mutationCache: new MutationCache({ onError: signOutIfRejected }),
   defaultOptions: {
     queries: {
       // A bad token or a permission denial won't fix itself on retry.
