@@ -10,6 +10,7 @@ Contributor and build documentation for the Baby Buddy mobile dashboard. For wha
 - [Scripts](#scripts)
 - [Web preview caveat](#web-preview-caveat)
 - [Native features need a dev build](#native-features-need-a-dev-build)
+- [AppFunctions (AI assistants)](#appfunctions-ai-assistants)
 - [Building a release](#building-a-release)
 - [Configuration & data storage](#configuration--data-storage)
 - [Project layout](#project-layout)
@@ -31,7 +32,7 @@ Design source of truth: `design_handoff_react_native_app/README.md` plus `CHANGE
 
 ## Requirements
 
-- **Node.js** 18+ and **npm**.
+- **Node.js** 22.13+ and **npm** (Expo SDK 58).
 - **Expo** tooling (via `npx`, no global install needed).
 - For device/emulator builds: **Android Studio** + an emulator, or a physical device with **Expo Go** (JS-only features) or a **dev build** (native features like notifications).
 - A reachable **Baby Buddy server** for the online modes — or none at all for offline mode.
@@ -63,7 +64,7 @@ npm run test:live  # integration tests against a real server (needs .env.local)
 
 ## Native features need a dev build
 
-Local notifications, the live chronometer notification, background refresh, shake-to-reveal on some devices, and Material You dynamic colour rely on native modules. They are **no-ops in Expo Go and on web** and require a prebuild + dev/EAS build:
+Local notifications, the live chronometer notification, AppFunctions, background refresh, shake-to-reveal on some devices, and Material You dynamic colour rely on native modules. They are **no-ops in Expo Go and on web** and require a prebuild + dev/EAS build:
 
 ```bash
 npx expo prebuild --platform android
@@ -71,6 +72,27 @@ npx expo run:android
 ```
 
 After changing Reanimated/Worklets versions, start with a clean cache: `npx expo start -c`.
+
+## AppFunctions (AI assistants)
+
+[AppFunctions](https://developer.android.com/ai/appfunctions) let an on-device agent such as Gemini use the app without opening it. They need Android 16 (API 36) or later. How the pieces fit together is in [`PROJECT_NOTES.md`](PROJECT_NOTES.md).
+
+To try them, build the app, sign in, turn on **Settings → Let AI assistants use the app**, then:
+
+```bash
+# What the phone knows about
+adb shell cmd app_function list-app-functions --package com.mosherw.babybuddy
+
+# Call one. Start here: every other function needs a childId from its answer
+adb shell "cmd app_function execute-app-function --package com.mosherw.babybuddy --function 'expo.modules.appfunctions.BaseBabyBuddyAppFunctionService#listChildren' --parameters '{}'"
+
+# This one saves a real entry
+adb shell "cmd app_function execute-app-function --package com.mosherw.babybuddy --function 'expo.modules.appfunctions.BaseBabyBuddyAppFunctionService#logDiaperChange' --parameters '{\"childId\": \"1\", \"wet\": true, \"solid\": false}'"
+```
+
+- To test a call while the app isn't running, use a **release** build. A debug build loads its JS from Metro.
+- Some Android 16.0 emulator images don't have the `app_function` command. Use an API 36.1 image or a phone.
+- Working over adb doesn't mean Gemini will call the app. That needs Google's Connected Apps developer preview, which has its own application and terms.
 
 ## Building a release
 
@@ -95,6 +117,7 @@ Release APKs are published on the [GitHub Releases](https://github.com/MosheRW/b
 
 ```
 src/
+  appFunctions/ Runs calls from on-device agents against the app's stores and data
   api/         Baby Buddy REST client, zod schemas, normalization, auth
   components/  Design-system primitives (AppText, Card, StatTile, buttons…) + glyphs
   data/        DataSource seam, TanStack Query hooks, local (offline) store
@@ -107,7 +130,8 @@ src/
   notifications/ Native notification service, background task, rebuild
   stores/      Persisted Zustand stores (auth, settings, timers, kids, theme…)
   theme/       Design tokens, light/dark palettes, accent + dynamic colour
-modules/       Local Expo native module: chronometer notification (Android/Kotlin)
+modules/       Local Expo native modules (Android/Kotlin): chronometer notification,
+               AppFunctions for on-device agents
 docs/          Implementation plan, design-refresh plan, DEVELOPMENT.md, USER_MANUAL.md
 design_handoff_react_native_app/  Original high-fidelity design source
 ```
@@ -122,7 +146,7 @@ design_handoff_react_native_app/  Original high-fidelity design source
 
 | Symptom | Fix |
 | --- | --- |
-| Writes fail with a CSRF error after a password login | Fixed by design — the REST client sends `credentials: 'omit'`. Requires React Native ≥ 0.86 (the app is on 0.86). |
+| Writes fail with a CSRF error after a password login | Fixed by design — the REST client sends `credentials: 'omit'`. Requires React Native ≥ 0.86 (the app is on 0.88). |
 | A read-only caregiver is logged out on the first write | Not a bug in current versions — a 403 (permission denied) is kept separate from a 401 (expired session) and surfaced inline. Ensure the account has the needed Baby Buddy model permissions. |
 | Entries near "now" rejected by the server | The app tracks the server clock offset and stamps entries with server time; make sure the server clock is sane. |
 | `[Worklets] Mismatch…` on start | Clear the Metro cache: `npx expo start -c`. Keep `react-native-worklets` pinned (install via `npx expo install`). |

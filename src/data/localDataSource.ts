@@ -36,6 +36,12 @@ export function createLocalDataSource(
       return [...state().entries].sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
     },
 
+    async getEntriesOfType(type) {
+      return state()
+        .entries.filter((e) => e.type === type)
+        .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+    },
+
     async createEntry(entry) {
       return state().insertEntry(entry);
     },

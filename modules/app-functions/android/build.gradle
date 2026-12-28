@@ -1,0 +1,40 @@
+// The AppFunctions compiler is a KSP processor, so this module needs the KSP
+// Gradle plugin, in the version that matches the project's Kotlin. Expo's root
+// project publishes that as `kspVersion`; expo-updates resolves it the same way.
+buildscript {
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    classpath "com.google.devtools.ksp:symbol-processing-gradle-plugin:${rootProject.ext.kspVersion}"
+  }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+apply plugin: 'com.google.devtools.ksp'
+
+group = 'expo.modules.appfunctions'
+version = '0.1.0'
+
+expoModule {
+  canBePublished false
+}
+
+android {
+  namespace "expo.modules.appfunctions"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    consumerProguardFiles "consumer-rules.pro"
+  }
+}
+
+dependencies {
+  compileOnly "com.facebook.react:react-android"
+
+  // Needs compileSdk 37 and AGP 9.1, which is why the app is on Expo SDK 58.
+  def appFunctionsVersion = "1.0.0"
+  implementation "androidx.appfunctions:appfunctions:${appFunctionsVersion}"
+  ksp "androidx.appfunctions:appfunctions-compiler:${appFunctionsVersion}"
+}

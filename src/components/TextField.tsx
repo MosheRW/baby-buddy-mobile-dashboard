@@ -1,5 +1,11 @@
 import React from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import {
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputInstance,
+  type TextInputProps,
+} from 'react-native';
 import { FieldLabel } from './FieldLabel';
 import {
   fontSize,
@@ -26,7 +32,7 @@ interface TextFieldProps extends TextInputProps {
  * focus from one field to the next on the keyboard's return key (see
  * `useFieldChain`).
  */
-export const TextField = React.forwardRef<TextInput, TextFieldProps>(function TextField(
+export const TextField = React.forwardRef<TextInputInstance, TextFieldProps>(function TextField(
   { label, multilineFixed, style, ...rest },
   ref,
 ) {

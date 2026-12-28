@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -26,6 +26,7 @@ import {
   type ThemePreference,
 } from '../../stores';
 import { useLocalDataStore } from '../../data/localDataStore';
+import { appFunctionsSupported } from '../../hooks/useAppFunctionsSync';
 import { useEffectiveLanguage } from '../../hooks/useAppLanguage';
 import { SUPPORTED_LANGUAGES, type AppLanguage } from '../../i18n';
 import { queryKeys, useDashboardData } from '../../data/queries';
@@ -93,6 +94,9 @@ export function SettingsScreen({ navigation }: Props) {
   const { children } = useDashboardData();
   const timeFormat = useSettingsStore((s) => s.timeFormat);
   const setTimeFormat = useSettingsStore((s) => s.setTimeFormat);
+  const appFunctionsEnabled = useSettingsStore((s) => s.appFunctionsEnabled);
+  const setAppFunctionsEnabled = useSettingsStore((s) => s.setAppFunctionsEnabled);
+  const [agentsSupported] = useState(appFunctionsSupported);
   const setLanguage = useLocaleStore((s) => s.setLanguage);
   const activeLanguage = useEffectiveLanguage();
   const themePreference = useThemeStore((s) => s.preference);
@@ -216,6 +220,28 @@ export function SettingsScreen({ navigation }: Props) {
             </AppText>
           </View>
         </Card>
+
+        {/* Android 16+ only, so hidden elsewhere. The hint says where the data may go,
+            because that is what the caregiver is deciding. */}
+        {agentsSupported ? (
+          <Card style={styles.section}>
+            <View style={styles.toggleRow}>
+              <View style={styles.toggleText}>
+                <AppText size={fontSize.body} weight="700">
+                  {t('settings.aiAgents')}
+                </AppText>
+                <AppText size={fontSize.metaSm} weight="600" color={colors.textMuted}>
+                  {t('settings.aiAgentsHint')}
+                </AppText>
+              </View>
+              <ToggleSwitch
+                value={appFunctionsEnabled}
+                onValueChange={setAppFunctionsEnabled}
+                accessibilityLabel={t('settings.aiAgents')}
+              />
+            </View>
+          </Card>
+        ) : null}
 
         {/* Offline mode has no server to create children, so it keeps a local
             roster editor (rename / re-date / add / remove). Per-child settings

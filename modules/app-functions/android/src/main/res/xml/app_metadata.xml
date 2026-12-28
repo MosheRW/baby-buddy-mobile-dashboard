@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppFunctionAppMetadata
+  xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+  appfn:displayDescription="@string/app_functions_description"
+  appfn:instructions="Baby Buddy is a caregiver's log of what happens to their babies. Call listChildren first: every other function needs a childId from it. When the user has more than one child and did not say which one they mean, ask. Do not guess a missing detail such as an amount, ask for it. Entries cannot be edited or deleted here, so check the details before logging. Medicine can be looked up but not logged." />

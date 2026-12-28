@@ -1,0 +1,7 @@
+{
+  "name": "app-functions",
+  "version": "0.1.0",
+  "description": "Local Expo native module exposing the app's Android AppFunctions to on-device agents.",
+  "main": "index.ts",
+  "private": true
+}

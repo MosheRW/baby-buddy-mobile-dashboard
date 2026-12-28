@@ -24,6 +24,11 @@ export function createMockDataSource(): DataSource {
     async getEntries() {
       return [...entries].sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
     },
+    async getEntriesOfType(type) {
+      return entries
+        .filter((e) => e.type === type)
+        .sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+    },
     async createEntry(entry) {
       // Mimic the server assigning the id, so ids stay namespaced like the real ones.
       const saved: Entry = { ...entry, id: `${entry.type}:${nextId++}` };

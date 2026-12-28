@@ -51,6 +51,7 @@ function active(): DataSource {
 export const dataSource: DataSource = {
   getChildren: (signal) => active().getChildren(signal),
   getEntries: (signal) => active().getEntries(signal),
+  getEntriesOfType: (type, signal) => active().getEntriesOfType(type, signal),
   createEntry: (entry) => active().createEntry(entry),
   updateEntry: (entry) => active().updateEntry(entry),
   deleteEntry: (id) => active().deleteEntry(id),

@@ -47,6 +47,12 @@ const TIMER_LIMIT = 50;
 export interface DataSource {
   getChildren(signal?: AbortSignal): Promise<Child[]>;
   getEntries(signal?: AbortSignal): Promise<Entry[]>;
+  /**
+   * Recent entries of one type. Unlike `getEntries`, a failure here throws: a
+   * caller that answers a question ("any medicine today?") must be able to tell
+   * "nothing logged" from "couldn't be read".
+   */
+  getEntriesOfType(type: EntryType, signal?: AbortSignal): Promise<Entry[]>;
   createEntry(entry: Entry): Promise<Entry>;
   updateEntry(entry: Entry): Promise<Entry>;
   deleteEntry(id: string): Promise<void>;
@@ -136,6 +142,11 @@ export function createBabyBuddyDataSource(
         throw (failed[0] as PromiseRejectedResult).reason;
       }
 
+      return entries.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+    },
+
+    async getEntriesOfType(type, signal) {
+      const entries = await fetchType(type, signal);
       return entries.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
     },
 
