@@ -96,6 +96,19 @@ describe('createLocalDataSource', () => {
     ]);
   });
 
+  it('reads one entry type on its own, newest first', async () => {
+    const source = createLocalDataSource(freshStore());
+    await source.createEntry(diaper('1', '2026-01-01T08:00:00.000Z'));
+    await source.createEntry({ ...diaper('1', '2026-01-01T09:00:00.000Z'), type: 'note' } as Entry);
+    await source.createEntry(diaper('1', '2026-01-01T12:00:00.000Z'));
+
+    expect((await source.getEntriesOfType('diaper')).map((e) => e.time)).toEqual([
+      '2026-01-01T12:00:00.000Z',
+      '2026-01-01T08:00:00.000Z',
+    ]);
+    expect(await source.getEntriesOfType('medication')).toEqual([]);
+  });
+
   it('keeps one timer per (type, child) and drops it on stop', async () => {
     const store = freshStore();
     const source = createLocalDataSource(store);
