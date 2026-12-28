@@ -11,23 +11,23 @@
  *   <TextField {...chain.fieldProps(0)} … />
  */
 import { useCallback, useRef } from 'react';
-import type { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 
 export interface FieldChainProps {
-  ref: (node: TextInput | null) => void;
+  ref: (node: TextInputInstance | null) => void;
   returnKeyType: 'next' | 'done';
   blurOnSubmit: boolean;
   onSubmitEditing: () => void;
 }
 
 export function useFieldChain(count: number, onComplete: () => void) {
-  const refs = useRef<(TextInput | null)[]>([]);
+  const refs = useRef<(TextInputInstance | null)[]>([]);
 
   const fieldProps = useCallback(
     (index: number): FieldChainProps => {
       const isLast = index === count - 1;
       return {
-        ref: (node: TextInput | null) => {
+        ref: (node: TextInputInstance | null) => {
           refs.current[index] = node;
         },
         returnKeyType: isLast ? 'done' : 'next',
