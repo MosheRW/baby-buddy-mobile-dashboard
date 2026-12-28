@@ -20,6 +20,7 @@ A mobile dashboard client for a self-hosted [Baby Buddy](https://github.com/baby
 
 ## Project conventions
 
+- On-device agents reach the app through Android AppFunctions (`modules/app-functions` → `src/appFunctions` → `src/lib/appFunctions.ts`). The KDoc in the Kotlin service is what agents read. Never add editing, deleting or medicine logging there without asking.
 - All colors, spacing, radii, type sizes come from `src/theme/tokens.ts` — never hardcode a hex or px value in a component. Token values come from the handoff README's Design Tokens section (OKLCH already converted to hex there).
 - Spacing scale only: 6/8/10/12/14/16/18/20/22/26/30. Radii: 8/10/12/14/16/20/24.
 - Font weights map: 600 body, 700 chips/medium, 800 headings/buttons/values.

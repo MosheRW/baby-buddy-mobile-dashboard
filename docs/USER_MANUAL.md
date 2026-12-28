@@ -253,6 +253,16 @@ On the main **Settings** screen, these all live together in one **Display** sect
 
 The per‑child food default that the feeding gauge compares against now lives in each child's editor — see [Children & groups](#9-multiple-children-hiding-groups-colours--schedules).
 
+### AI assistants
+
+On Android 16 and later, **Let AI assistants use the app** lets an assistant on your phone, such as Gemini, work with your log: "when did Emma last eat?", "log a wet diaper for Noah", "start a sleep timer". It's **off** until you turn it on, and signing out turns it off again.
+
+- **An assistant can** see the children you show in the app and their entries, check when medicine was last given, log diapers, feedings, sleep, tummy time, temperature and notes, and start or stop timers.
+- **It can't** edit or delete anything, or log a dose of medicine. Those stay in the app.
+- **Privacy:** the assistant is a separate app. It may send what it reads about your children to its own servers, under its own privacy policy.
+
+Which assistants can use the app is up to their makers, so yours may not offer it even with the switch on.
+
 ### About
 
 **Settings → About** gathers the app's credits, the installed **version** (tap it twice, or press and hold, to open that release's announcement), a link to this **user manual**, and quick links — web app, Google Play, discussions, privacy policy, report a bug, and source code. There's also a **Share this app** button to tell another caregiver about it.
