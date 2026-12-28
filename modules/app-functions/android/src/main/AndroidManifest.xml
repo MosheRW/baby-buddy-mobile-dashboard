@@ -1,0 +1,32 @@
+<manifest
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
+
+  <application>
+    <!--
+      `BabyBuddyAppFunctionService` and both schema files are generated at build time
+      from BaseBabyBuddyAppFunctionService.kt. Only the system can bind to it, and it
+      stays off below Android 16, where its superclass doesn't exist.
+    -->
+    <service
+      android:name="expo.modules.appfunctions.BabyBuddyAppFunctionService"
+      android:enabled="@bool/app_functions_supported"
+      android:exported="true"
+      android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+      tools:targetApi="36">
+      <property
+        android:name="android.app.appfunctions.schema"
+        android:value="app_functions_schema.xsd" />
+      <property
+        android:name="android.app.appfunctions.v2"
+        android:value="baby_buddy_app_function_service.xml" />
+      <intent-filter>
+        <action android:name="android.app.appfunctions.AppFunctionService" />
+      </intent-filter>
+    </service>
+
+    <property
+      android:name="android.app.appfunctions.app_metadata"
+      android:resource="@xml/app_metadata" />
+  </application>
+</manifest>
