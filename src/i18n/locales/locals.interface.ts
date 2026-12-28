@@ -355,6 +355,8 @@ export interface Locals {
         appearanceSystemHint: string,
         dynamicColor: string,
         dynamicColorHint: string,
+        aiAgents: string,
+        aiAgentsHint: string,
         offlineTitle: string,
         offlineHint: string,
         childName: string,

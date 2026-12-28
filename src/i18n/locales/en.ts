@@ -357,6 +357,9 @@ export const en: Locals = {
     appearanceSystemHint: 'Follows your device’s light or dark setting.',
     dynamicColor: 'Match phone color scheme',
     dynamicColorHint: 'Recolours buttons and the header to match your wallpaper (Android 12+).',
+    aiAgents: 'Let AI assistants use the app',
+    aiAgentsHint:
+      "Assistants on this phone, such as Gemini, can look up your children's entries, log new ones, and start or stop timers. They can't edit or delete entries, or log medicine. An assistant may send what it reads to its own servers.",
     offlineTitle: 'Offline mode',
     offlineHint: 'This device holds all your data. Nothing is sent to a server.',
     childName: 'Name',

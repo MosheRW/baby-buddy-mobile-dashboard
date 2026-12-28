@@ -11,6 +11,7 @@ import { DynamicAccentProvider, useDynamicAccentHue } from './src/theme/dynamicC
 import { useAuthStore, useThemeStore } from './src/stores';
 import { queryClient } from './src/data/queryClient';
 import { RootNavigator } from './src/navigation/RootNavigator';
+import { useAppFunctionsSync } from './src/hooks/useAppFunctionsSync';
 import { useSyncAppLanguage } from './src/hooks/useAppLanguage';
 import { useEffectiveScheme } from './src/hooks/useAppScheme';
 import { useSyncTimeFormat } from './src/hooks/useTimeFormat';
@@ -33,6 +34,7 @@ export default function App() {
   const [timedOut, setTimedOut] = useState(false);
   useSyncAppLanguage();
   useSyncTimeFormat();
+  useAppFunctionsSync();
   const scheme = useEffectiveScheme();
 
   useEffect(() => {
